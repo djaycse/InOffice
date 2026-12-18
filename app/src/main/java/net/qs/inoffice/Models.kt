@@ -11,16 +11,16 @@ enum class AppTheme(val label: String) {
     DEFAULT("Android default"),
     LIGHT("Light"),
     DARK("Dark");
-    
+
     override fun toString(): String = label
 }
 
 enum class TapMode(val label: String, val shortLabel: String) {
     DO_NOTHING("Do nothing", "N/A"),
-    TEAM_HUB_PLAN("Team hub (plan)", "Team hub"),
-    OTHER_OFFICE_PLAN("Other office (plan)", "Other office"),
-    TEAM_HUB_ACTUAL("Team hub (actual)", "Team hub"),
-    OTHER_OFFICE_ACTUAL("Other office (actual)", "Other office"),
+    TEAM_HUB_PLAN("Team hub \uD83E\uDD1E", "Team hub \uD83E\uDD1E"),
+    OTHER_OFFICE_PLAN("Other office \uD83E\uDD1E", "Other office \uD83E\uDD1E"),
+    TEAM_HUB_ACTUAL("Team hub \uD83D\uDC4D", "Team hub \uD83D\uDC4D"),
+    OTHER_OFFICE_ACTUAL("Other office \uD83D\uDC4D", "Other office \uD83D\uDC4D"),
     DAY_OFF("Day off", "Day off"),
     WFH("Work-from-home", "WFH"),
     SET_HOURS("Set work hours", "Set hours")

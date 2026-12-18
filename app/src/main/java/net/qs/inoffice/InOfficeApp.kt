@@ -75,6 +75,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -428,7 +429,7 @@ fun InOfficeApp(store: WorkDataStore) {
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                "In office ($goalPercent%)",
+                                "In office %",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -436,7 +437,6 @@ fun InOfficeApp(store: WorkDataStore) {
                             // Planned Row
                             StatRow(
                                 isActual = false,
-                                isBaseOnly = false,
                                 value = stats.plannedNonWfhPercent,
                                 goal = goalPercent,
                                 isPercent = true
@@ -445,7 +445,6 @@ fun InOfficeApp(store: WorkDataStore) {
                             // Actual Row
                             StatRow(
                                 isActual = true,
-                                isBaseOnly = false,
                                 value = stats.actualNonWfhPercent,
                                 goal = goalPercent,
                                 isPercent = true
@@ -464,7 +463,7 @@ fun InOfficeApp(store: WorkDataStore) {
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                "Team hub ($goalDays days)",
+                                "Team hub",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -472,7 +471,6 @@ fun InOfficeApp(store: WorkDataStore) {
                             // Planned Row
                             StatRow(
                                 isActual = false,
-                                isBaseOnly = true,
                                 value = stats.plannedBaseCount,
                                 goal = goalDays,
                                 isPercent = false
@@ -481,7 +479,6 @@ fun InOfficeApp(store: WorkDataStore) {
                             // Actual Row
                             StatRow(
                                 isActual = true,
-                                isBaseOnly = true,
                                 value = stats.actualBaseCount,
                                 goal = goalDays,
                                 isPercent = false
@@ -858,79 +855,24 @@ fun TapModeIcon(mode: TapMode) {
 }
 
 @Composable
-fun StatIndicator(isActual: Boolean, isBaseOnly: Boolean) {
-    val blue = Color(0xFF1E88E5)
-    val green = Color(0xFF4CAF50)
-
-    Box(Modifier.size(12.dp), contentAlignment = Alignment.Center) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            if (isBaseOnly) {
-                if (isActual) {
-                    drawCircle(
-                        color = green,
-                        style = Stroke(width = 2.dp.toPx())
-                    )
-                } else {
-                    drawCircle(color = green)
-                }
-            } else {
-                // Half-half
-                if (isActual) {
-                    drawArc(
-                        color = blue,
-                        startAngle = 90f,
-                        sweepAngle = 180f,
-                        useCenter = false,
-                        style = Stroke(width = 2.dp.toPx())
-                    )
-                    drawArc(
-                        color = green,
-                        startAngle = 270f,
-                        sweepAngle = 180f,
-                        useCenter = false,
-                        style = Stroke(width = 2.dp.toPx())
-                    )
-                } else {
-                    drawArc(
-                        color = blue,
-                        startAngle = 90f,
-                        sweepAngle = 180f,
-                        useCenter = true
-                    )
-                    drawArc(
-                        color = green,
-                        startAngle = 270f,
-                        sweepAngle = 180f,
-                        useCenter = true
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 fun StatRow(
     isActual: Boolean,
-    isBaseOnly: Boolean,
     value: Int,
     goal: Int,
     isPercent: Boolean
 ) {
     val progress = (value.toFloat() / goal.toFloat()).coerceIn(0f, 1f)
     val isMet = progress >= 1f
+    val labelPrefix = if (isActual) "\uD83D\uDC4D " else "\uD83E\uDD1E "
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
     ) {
-        StatIndicator(isActual = isActual, isBaseOnly = isBaseOnly)
-
-        Spacer(Modifier.width(8.dp))
-
         Text(
-            text = if (isPercent) "$value%" else "$value days",
+            text = if (isPercent) "$labelPrefix$value%" else "$labelPrefix$value days",
             style = MaterialTheme.typography.labelSmall,
+            fontFamily = FontFamily.Monospace,
             modifier = Modifier.weight(1f),
             maxLines = 1
         )

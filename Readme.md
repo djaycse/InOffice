@@ -20,6 +20,14 @@ percentage and "Team Hub" days.
 
 ## Changelog
 
+### Version 1.5.0
+
+#### New features
+
+* Trialing fingers crossed and thumbs up symbols for plan and actual respectively
+* Optimized background location scanning logic to save battery by skipping GPS checks once an office
+  location is detected
+
 ### Version 1.4.0
 
 #### New features
